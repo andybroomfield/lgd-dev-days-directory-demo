@@ -1,0 +1,12 @@
+uuid: 1b258691-6e2a-4f62-88b6-cb844eb02f4c
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: OhGFgbEq2S7SqeYtg2B2ZrOP6h-peTkJBx_xjKQqtz0
+id: localgov_featured_campaign
+label: 'Featured campaign'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

@@ -1,0 +1,11 @@
+uuid: 33de116e-d55d-4ee7-905c-cd11ba16823c
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: eoviERfka0a6e2-xPlA1cApupVOCoIRlwzQEOOUD_NE
+name: 'Event neighbourhood'
+vid: localgov_event_locality
+description: 'Locality used for event filtering.'
+weight: 0
+new_revision: false

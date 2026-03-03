@@ -1,0 +1,26 @@
+uuid: 6d66687e-bafd-4041-8d51-ce564373062a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.localgov_guides_overview
+  module:
+    - text
+_core:
+  default_config_hash: 8ETUgMaQ4K-fNoFlR79xByKXfnd5K0TCe7zhgREIkR0
+id: node.localgov_guides_overview.body
+field_name: body
+entity_type: node
+bundle: localgov_guides_overview
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

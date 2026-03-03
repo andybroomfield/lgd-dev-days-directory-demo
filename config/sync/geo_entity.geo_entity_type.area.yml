@@ -1,0 +1,9 @@
+uuid: b5572963-764c-473b-a97d-4bee6a000ddd
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: g97Ys0BNUy8sSYozrHT8CPhPBbgL2tQyKHovygCcWNY
+id: area
+label: Area
+label_token: ''

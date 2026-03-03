@@ -1,0 +1,13 @@
+uuid: bd016bd9-4692-43c6-b502-31bb6dde2707
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: NnAqKraCutcD733p9SJvyuhlcAQR0pCRM2sqtxuLd8E
+name: 'Service status'
+type: localgov_services_status
+description: 'Page to display the status of a service on its service landing page and status lists.'
+help: null
+new_revision: true
+preview_mode: 0
+display_submitted: false

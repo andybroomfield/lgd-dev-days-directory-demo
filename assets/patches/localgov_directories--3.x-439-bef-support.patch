@@ -1,0 +1,267 @@
+diff --git a/composer.json b/composer.json
+index 3ffd151..a1707b4 100644
+--- a/composer.json
++++ b/composer.json
+@@ -20,7 +20,8 @@
+         "localgovdrupal/localgov_services": "^2.1",
+         "localgovdrupal/localgov_openreferral": "^2.0",
+         "localgovdrupal/localgov_paragraphs": "^2.3",
+-        "drupal/facets_form": "^1.0"
++        "drupal/facets_form": "^1.0",
++        "drupal/better_exposed_filters": "^7.0"
+     },
+     "suggest": {
+         "drupal/facets_form": "Displays facets as checkboxes within a form.",
+diff --git a/localgov_directories.module b/localgov_directories.module
+index ca63bba..b66c1be 100644
+--- a/localgov_directories.module
++++ b/localgov_directories.module
+@@ -58,6 +58,10 @@ function localgov_directories_theme() {
+     'checkboxes__localgov_directories_facets' => [
+       'base hook' => 'checkboxes',
+     ],
++    'bef_checkboxes_directory_facets' => [
++      'render element' => 'element',
++      'base_hook' => 'bef_checkboxes',
++    ],
+   ];
+ }
+ 
+@@ -314,3 +318,26 @@ function localgov_directories_set_default_permissions(): void {
+   user_role_grant_permissions(RoleInterface::ANONYMOUS_ID, ['view directory facets']);
+   user_role_grant_permissions(RoleInterface::AUTHENTICATED_ID, ['view directory facets']);
+ }
++
++/**
++ * Implements hook_template_preprocess_bef_checkboxes_directory_facets().
++ */
++function template_preprocess_bef_checkboxes_directory_facets(array &$variables): void {
++  $element = $variables['element'];
++  $facet_groups = $element['#localgov_directory_facet_groups'];
++  $facet_group_elements = [];
++
++  // Split up the facet checkboxes into groups based on the facet group.
++  foreach ($facet_groups as $key => $values) {
++    $facet_group_elements[$key] = [
++      '#type' => 'fieldset',
++      '#title' => $values['title'],
++      '#weight' => $values['weight'],
++    ];
++    $options = array_keys($values['items']);
++    $facet_group_elements[$key]['children'] = array_map(function ($item) use ($element) {
++      return $element[$item];
++    }, $options);
++  }
++  $variables['localgov_directory_facet_groups'] = $facet_group_elements;
++}
+diff --git a/src/DirectoryExtraFieldDisplay.php b/src/DirectoryExtraFieldDisplay.php
+index 3c36e36..489bfe5 100644
+--- a/src/DirectoryExtraFieldDisplay.php
++++ b/src/DirectoryExtraFieldDisplay.php
+@@ -23,6 +23,7 @@
+ use Drupal\node\NodeInterface;
+ use Drupal\views\Views;
+ use Symfony\Component\DependencyInjection\ContainerInterface;
++use Symfony\Component\HttpFoundation\RequestStack;
+ 
+ /**
+  * Adds views display for the directory channel.
+@@ -73,6 +74,13 @@ class DirectoryExtraFieldDisplay implements ContainerInjectionInterface, Trusted
+    */
+   protected $routeMatch;
+ 
++  /**
++   * The request stack.
++   *
++   * @var \Symfony\Component\HttpFoundation\RequestStack
++   */
++  protected $requestStack;
++
+   /**
+    * DirectoryExtraFieldDisplay constructor.
+    *
+@@ -88,14 +96,17 @@ class DirectoryExtraFieldDisplay implements ContainerInjectionInterface, Trusted
+    *   Form Builder.
+    * @param \Drupal\Core\Routing\RouteMatchInterface $route_match
+    *   Current route match.
++   * @param \Symfony\Component\HttpFoundation\RequestStack $request_stack
++   *   The request stack.
+    */
+-  public function __construct(EntityTypeManagerInterface $entity_type_manager, EntityRepositoryInterface $entity_repository, EntityFieldManagerInterface $entity_field_manager, BlockManagerInterface $plugin_manager_block, FormBuilderInterface $form_builder, RouteMatchInterface $route_match) {
++  public function __construct(EntityTypeManagerInterface $entity_type_manager, EntityRepositoryInterface $entity_repository, EntityFieldManagerInterface $entity_field_manager, BlockManagerInterface $plugin_manager_block, FormBuilderInterface $form_builder, RouteMatchInterface $route_match, RequestStack $request_stack) {
+     $this->entityTypeManager = $entity_type_manager;
+     $this->entityRepository = $entity_repository;
+     $this->entityFieldManager = $entity_field_manager;
+     $this->pluginBlockManager = $plugin_manager_block;
+     $this->formBuilder = $form_builder;
+     $this->routeMatch = $route_match;
++    $this->requestStack = $request_stack;
+   }
+ 
+   /**
+@@ -108,7 +119,8 @@ public static function create(ContainerInterface $container) {
+       $container->get('entity_field.manager'),
+       $container->get('plugin.manager.block'),
+       $container->get('form_builder'),
+-      $container->get('current_route_match')
++      $container->get('current_route_match'),
++      $container->get('request_stack'),
+     );
+   }
+ 
+@@ -353,7 +365,26 @@ public function groupDirFacetItems(array $facet_items): array {
+     // This is usually on a channel node. If so remove facets not active on
+     // channel.
+     $active_facets = NULL;
+-    if (($channel = $this->routeMatch->getParameter('node'))
++    $route_name = $this->routeMatch->getRouteName();
++    $channel = match($route_name) {
++
++      // Embdeded on a page.
++      'entity.node.canonical' => $this->routeMatch->getParameter('node'),
++
++      // Handle views ajax request.
++      'views.ajax' => call_user_func(function () {
++        $query_str = $this->requestStack->getCurrentRequest()->getQueryString();
++        parse_str($query_str, $query);
++        if ($query['view_name'] == 'localgov_directory_channel' && $nid = intval($query['view_args'])) {
++          return $this->entityTypeManager->getStorage('node')->load($nid);
++        }
++        return NULL;
++      }),
++
++      // No valid channel found.
++      default => NULL,
++    };
++    if (!is_null($channel)
+       && $channel instanceof NodeInterface
+       && $channel->bundle() == 'localgov_directory'
+     ) {
+diff --git a/src/Plugin/better_exposed_filters/filter/DirectoryFacetsCheckboxes.php b/src/Plugin/better_exposed_filters/filter/DirectoryFacetsCheckboxes.php
+new file mode 100644
+index 0000000..cdf4be9
+--- /dev/null
++++ b/src/Plugin/better_exposed_filters/filter/DirectoryFacetsCheckboxes.php
+@@ -0,0 +1,62 @@
++<?php
++
++namespace Drupal\localgov_directories\Plugin\better_exposed_filters\filter;
++
++use Drupal\Core\Form\FormStateInterface;
++use Drupal\better_exposed_filters\Plugin\better_exposed_filters\filter\RadioButtons;
++use Symfony\Component\DependencyInjection\ContainerInterface;
++use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
++use Drupal\localgov_directories\DirectoryExtraFieldDisplay;
++
++/**
++ * Localgov directories facets widget implementation.
++ *
++ * @BetterExposedFiltersFilterWidget(
++ *   id = "localgov_directory_facets",
++ *   label = @Translation("Localgov directory facets"),
++ * )
++ */
++class DirectoryFacetsCheckboxes extends RadioButtons implements ContainerFactoryPluginInterface {
++
++  /**
++   * Class resolver service.
++   *
++   * @var \Drupal\Core\DependencyInjection\ClassResolverInterface
++   */
++  protected $classResolver;
++
++  /**
++   * {@inheritdoc}
++   */
++  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition): static {
++    $instance = parent::create($container, $configuration, $plugin_id, $plugin_definition);
++    $instance->classResolver = $container->get('class_resolver');
++    return $instance;
++  }
++
++  /**
++   * {@inheritdoc}
++   */
++  public function exposedFormAlter(array &$form, FormStateInterface $form_state): void {
++    /** @var \Drupal\views\Plugin\views\filter\FilterPluginBase $filter */
++    $filter = $this->handler;
++    // Form element is designated by the element ID which is user-
++    // configurable.
++    $field_id = $filter->options['is_grouped'] ? $filter->options['group_info']['identifier'] : $filter->options['expose']['identifier'];
++
++    parent::exposedFormAlter($form, $form_state);
++
++    if (!empty($form[$field_id]['#options'])) {
++
++      // Use the groupDirFacetItems from the DirectoryExtraFieldDisplay class.
++      // This is the same as the facets block, which will group and filter
++      // the avalible facets to the relevant directory channel.
++      $grouped_items = $this->classResolver
++        ->getInstanceFromDefinition(DirectoryExtraFieldDisplay::class)
++        ->groupDirFacetItems($form[$field_id]['#options']);
++      $form[$field_id]['#localgov_directory_facet_groups'] = $grouped_items;
++      $form[$field_id]['#theme'] = 'bef_checkboxes_directory_facets';
++    }
++  }
++
++}
+diff --git a/templates/bef-checkboxes-directory-facets.html.twig b/templates/bef-checkboxes-directory-facets.html.twig
+new file mode 100644
+index 0000000..7390233
+--- /dev/null
++++ b/templates/bef-checkboxes-directory-facets.html.twig
+@@ -0,0 +1,13 @@
++{% set classes = [
++  'form-checkboxes',
++  'bef-checkboxes',
++  'bef-checkboxes-directory-facets',
++  show_select_all_none ? 'bef-select-all-none',
++  show_select_all_none_nested ? 'bef-select-all-none-nested',
++  display_inline ? 'form--inline'
++] %}
++<div{{ wrapper_attributes.addClass(classes) }}>
++  {% for facet_group in localgov_directory_facet_groups %}
++    {{ facet_group }}
++  {% endfor %}
++</div>
+diff --git a/tests/src/Unit/FacetPreprocessTest.php b/tests/src/Unit/FacetPreprocessTest.php
+index a008a41..94cb87d 100644
+--- a/tests/src/Unit/FacetPreprocessTest.php
++++ b/tests/src/Unit/FacetPreprocessTest.php
+@@ -15,6 +15,7 @@
+ use Drupal\localgov_directories\DirectoryExtraFieldDisplay;
+ use Drupal\localgov_directories\Entity\LocalgovDirectoriesFacets;
+ use Drupal\localgov_directories\Entity\LocalgovDirectoriesFacetsType;
++use Symfony\Component\HttpFoundation\RequestStack;
+ 
+ /**
+  * Unit tests for the DirectoryExtraFieldDisplay class.
+@@ -40,7 +41,7 @@ class FacetPreprocessTest extends UnitTestCase {
+    */
+   public function testFacetTypeSorting() {
+ 
+-    $test_obj = new DirectoryExtraFieldDisplay($this->mockEntityTypeManager, $this->mockEntityRepository, $this->mockEntityFieldManager, $this->mockBlockPluginManager, $this->mockFormBuilder, $this->mockRouteMatch);
++    $test_obj = new DirectoryExtraFieldDisplay($this->mockEntityTypeManager, $this->mockEntityRepository, $this->mockEntityFieldManager, $this->mockBlockPluginManager, $this->mockFormBuilder, $this->mockRouteMatch, $this->mockRequestStack);
+ 
+     $facet_tpl_variables = [
+       'items' => [
+@@ -139,6 +140,7 @@ public function setUp(): void {
+     $this->mockBlockPluginManager = $this->createMock(BlockManagerInterface::class);
+     $this->mockFormBuilder        = $this->createMock(FormBuilderInterface::class);
+     $this->mockRouteMatch         = $this->createMock(RouteMatchInterface::class);
++    $this->mockRequestStack       = $this->createMock(RequestStack::class);
+   }
+ 
+   /**
+@@ -183,4 +185,11 @@ public function setUp(): void {
+    */
+   protected $mockRouteMatch;
+ 
++  /**
++   * Mock Request stack.
++   *
++   * @var \Symfony\Component\HttpFoundation\RequestStack
++   */
++  protected $mockRequestStack;
++
+ }

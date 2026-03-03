@@ -1,0 +1,321 @@
+<?php
+
+/**
+ * @file
+ * Theme function for the Dev days directory demo theme.
+ */
+
+use Drupal\Core\Link;
+use Drupal\Core\Render\Markup;
+use Drupal\Core\Template\Attribute;
+use Drupal\Core\Url;
+use Drupal\node\Entity\Node;
+use Drupal\node\NodeInterface;
+use Drupal\views\ViewExecutable;
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function lgd_dev_days_directory_demo_preprocess_views_view(&$variables) {
+
+  // Implement BHCC map tab switcher.
+  $variables = _bhcc_base_prepare_view_display_switcher($variables);
+
+  // Hide view based on query string.
+  $switcher_view = \Drupal::request()->query->get('view');
+  $view_id = $variables['id'] ?? '';
+  $display_id = $variables['display_id'] ?? '';
+  if ($view_id == 'localgov_directory_channel' && $display_id == 'embed_map' && $switcher_view != 'map') {
+    $variables['rows'] = [];
+    $variables['exposed'] = [];
+    $variables['pager'] = [];
+    $variables['header'] = [];
+    $variables['footer'] = [];
+  }
+  if ($view_id == 'localgov_directory_channel' && $display_id == 'node_embed' && $switcher_view == 'map') {
+    $variables['rows'] = [];
+    $variables['exposed'] = [];
+    $variables['pager'] = [];
+    $variables['header'] = [];
+    $variables['footer'] = [];
+  }
+}
+
+
+// Copied from BHCC_BASE theme. MAP SWITHCER!
+
+/**
+ * Prepares content for view display switcher.
+ *
+ * @param array $variables
+ *   The variables array.
+ *
+ * @return array
+ *   The altered variables array.
+ */
+function _bhcc_base_prepare_view_display_switcher(array $variables): array {
+
+  $view = $variables['view'];
+  $view_id = $view->id();
+  $display_id = $variables['display_id'];
+
+  $switcher_views = [
+    'localgov_directory_channel' => [
+      'show_switcher' => TRUE,
+      'displays' => [
+        'node_embed',
+        'node_embed_for_proximity_search',
+        'embed_map',
+      ],
+      'location_field' => 'localgov_location',
+    ],
+  ];
+
+  if (!in_array($view_id, array_keys($switcher_views))) {
+    return $variables;
+  }
+
+  foreach ($switcher_views as $key => $switcher_view) {
+
+    if (!in_array($display_id, $switcher_view['displays'])) {
+      continue;
+    }
+
+    if (empty($view->result)) {
+      continue;
+    }
+
+    // Check whether we have explicitly selected to show the map
+    // for the node we're on.
+    $node = \Drupal::routeMatch()->getParameter('node');
+
+    // if ($node instanceof NodeInterface) {
+
+    //   if (_bhcc_base_field_has_content('bhcc_show_map', $node)) {
+
+    //     $switcher_views[$key]['show_switcher'] = $node->bhcc_show_map->value;
+    //   }
+    // }
+
+    // // Otherwise, check whether any of the results have a location.
+    // // There may be a better way of doing this.
+    // // @todo remove this once comms have begun using the field.
+    // foreach ($view->result as $row) {
+
+    //   $entity = $row->_entity;
+
+    //   if (_bhcc_base_field_has_content($switcher_view['location_field'], $entity)) {
+
+    //     $switcher_views[$key]['show_switcher'] = TRUE;
+
+    //     // Once we have a match, we don't care about running the rest.
+    //     break;
+    //   }
+    // }
+
+    // $variables['header_attributes'] = new Attribute();
+
+    // if ($switcher_views[$view_id]['show_switcher']) {
+
+    //   // Add library for switching between list and map views.
+    //   // Removed as currently not used and caused issues
+    //   // switching from map to list.
+    //   // $variables['#attached']['library'][] = 'bhcc_base/view-display-switcher';
+    $variables['header'] = _bhcc_base_generate_view_list_map_display_switcher($view);
+
+    //   $variables['header_attributes']->addClass([
+    //     'mar-v:6',
+    //     'm:mar-t:none',
+    //   ]);
+    // }
+    // else {
+    //   $variables['header_attributes']->removeClass('mar-v:6');
+    // }
+  }
+
+  return $variables;
+}
+
+/**
+ * Generates a render array for a view display switcher.
+ *
+ * @return array
+ *   The render array.
+ */
+function _bhcc_base_generate_view_list_map_display_switcher(ViewExecutable $view): array {
+  $view_id = $view->id();
+  $arguments = $view->args;
+
+  $button_icons = [
+    'filter' => [
+      'classes' => [
+        'mar-r:-3',
+        'fill:current',
+        'h:0',
+        'w:0',
+      ],
+    ],
+    'list' => [
+      'classes' => [
+        'mar-r:-3',
+        'fill:current',
+        'h:0',
+        'w:0',
+      ],
+    ],
+    'map' => [
+      'classes' => [
+        'mar-r:-3',
+        'fill:current',
+        'h:0',
+        'w:0',
+      ],
+    ],
+  ];
+
+  // $button_icons['filter']['markup'] = _bhcc_base_generate_icon_markup('#filter', $button_icons['filter']['classes']);
+
+  $button_options['filter'] = [
+    'attributes' => [
+      'id' => 'filter-pane--open',
+      'class' => [
+        'm:hidden',
+        'mar-r:auto',
+      ],
+    ],
+  ];
+
+  // $button_icons['list']['markup'] = _bhcc_base_generate_icon_markup('#list', $button_icons['list']['classes']);
+  // $button_icons['map']['markup'] = _bhcc_base_generate_icon_markup('#map', $button_icons['map']['classes']);
+
+  // Include any existing selected facets.
+  $query = \Drupal::request()->query->all();
+
+  $current_view = 'list';
+
+  if (!empty($query['view'])) {
+
+    $current_view = $query['view'];
+    unset($query['view']);
+  }
+
+  $button_options['list'] = [
+    'query' => $query,
+    'attributes' => [
+      'class' => [
+        'directory-channel-toggle--list',
+        'pos:rel',
+        'focus:background',
+        'active:press-down',
+        'mar-r:2',
+        'm:mar-r:none',
+        $current_view == 'map' ? 'color:black-lighter' : 'color:blue',
+        $current_view == 'map' ? 'bor:grey-darker' : 'bor:blue',
+      ],
+    ],
+  ];
+
+  if (!in_array('view', $query)) {
+    $query['view'] = 'map';
+  }
+
+  $button_options['map'] = [
+    'query' => $query,
+    'attributes' => [
+      'class' => [
+        'directory-channel-toggle--map',
+        'pos:rel',
+        'm:mar-l:-3',
+        'focus:background',
+        'active:press-down',
+        $current_view == 'map' ? 'color:blue' : 'color:black-lighter',
+        $current_view == 'map' ? 'bor:blue' : 'bor:grey-darker',
+      ],
+    ],
+  ];
+
+  foreach ($button_options as $key => $option) {
+
+    $button_options[$key]['attributes']['class'] = array_merge(
+      $option['attributes']['class'],
+      [
+        'flex',
+        'align-items:center',
+        'pad:-3',
+        'pad-h:2',
+        'm:pad-h:8',
+        'bg:white',
+        'bor:2',
+        $key == 'filter' ? 'bor:blue' : '',
+        $key == 'filter' ? 'color:blue' : '',
+        'rounded',
+        'text-dec:none',
+        'font:semi',
+      ]
+    );
+  }
+
+  // Find the current route of the view.
+  // This has to support ajax views, so get the views base route by
+  // checking the view_id and loading the appropriate arguments.
+  $base_url = match($view_id) {
+
+    // Directory view.
+    'localgov_directory_channel',
+    'reccuring_events_search' => call_user_func(function () use ($arguments) {
+
+      if (!empty($arguments)) {
+        $node = Node::load($arguments[0]);
+        return $node->toUrl();
+      }
+
+      return Url::fromRoute('<current>');
+    }),
+
+    default => Url::fromRoute('<current>'),
+  };
+
+  // $switcher_buttons['filter_button'] = Link::fromTextAndUrl(
+  //   Markup::create('Filter'),
+  //   Url::fromRoute($base_url->getRouteName(), $base_url->getRouteParameters(), $button_options['filter'])
+  // )->toRenderable();
+
+  $switcher_buttons['display_options'] = [
+    '#type' => 'container',
+    '#attributes' => [
+      'class' => [
+        'flex',
+        'flex:row',
+        'justify:end',
+        'mar-t:2',
+        'm:mar-t:none',
+      ],
+    ],
+  ];
+
+  $switcher_buttons['display_options']['child']['list'] = Link::fromTextAndUrl(
+    Markup::create('List'),
+    Url::fromRoute($base_url->getRouteName(), $base_url->getRouteParameters(), $button_options['list'])
+  )->toRenderable();
+
+  $switcher_buttons['display_options']['child']['map'] = Link::fromTextAndUrl(
+    Markup::create('Map'),
+    Url::fromRoute($base_url->getRouteName(), $base_url->getRouteParameters(), $button_options['map'])
+  )->toRenderable();
+
+  $header = [
+    '#type' => 'container',
+    '#attributes' => [
+      'class' => [
+        'flex',
+        'flex:column',
+        'm:flex:row',
+        'justify:end',
+      ],
+    ],
+  ];
+
+  $header['content'] = $switcher_buttons;
+
+  return $header;
+}

@@ -1,0 +1,165 @@
+<?php
+
+/**
+ * @file
+ * Contains bhcc_localgov_directories module file.
+ */
+
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\Core\Hook\Attribute\LegacyModuleImplementsAlter;
+use Drupal\bhcc_localgov_directories\Hook\BhccLocalgovDirectoriesHooks;
+use Drupal\bhcc_localgov_directories\Hook\ThemeHooks;
+use Drupal\localgov_directories\DirectoryExtraFieldDisplay;
+use Drupal\node\NodeInterface;
+use Drupal\pathauto\Entity\PathautoPattern;
+
+/**
+ * Implements hook_theme().
+ */
+#[LegacyHook]
+function bhcc_localgov_directories_theme() {
+
+  return \Drupal::service(ThemeHooks::class)->theme();
+}
+
+/**
+ * Implements hook_entity_extra_field_info().
+ */
+#[LegacyHook]
+function bhcc_localgov_directories_entity_extra_field_info() {
+  return \Drupal::service(BhccLocalgovDirectoriesHooks::class)->entityExtraFieldInfo();
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_view().
+ */
+#[LegacyHook]
+function bhcc_localgov_directories_node_view(array &$build, NodeInterface $node, EntityViewDisplayInterface $display, $view_mode) {
+  return \Drupal::service(BhccLocalgovDirectoriesHooks::class)->nodeView($build, $node, $display, $view_mode);
+}
+
+/**
+ * Implements hook_pathauto_pattern_alter().
+ */
+#[LegacyHook]
+function bhcc_localgov_directories_pathauto_pattern_alter(PathautoPattern $pattern, array $context) {
+  return \Drupal::service(BhccLocalgovDirectoriesHooks::class)->pathautoPatternAlter($pattern, $context);
+}
+
+/**
+ * Implements hook_module_implements_alter().
+ */
+#[LegacyModuleImplementsAlter]
+function bhcc_localgov_directories_module_implements_alter(&$implementations, $hook) {
+  if ($hook == 'pathauto_pattern_alter') {
+    // Move bhcc_localgov_directories to last hook.
+    unset($implementations['bhcc_localgov_directories']);
+    $implementations['bhcc_localgov_directories'] = NULL;
+    // Remove localgov_directories implementation.
+    // @todo Check how to remove module implementations
+    // https://www.drupal.org/project/drupal/issues/3540213
+    unset($implementations['localgov_directories']);
+  }
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+#[LegacyHook]
+function bhcc_localgov_directories_preprocess_node(&$variables) {
+  \Drupal::service(ThemeHooks::class)->preprocessNode($variables);
+}
+
+/**
+ * Implements hook_views_data_alter().
+ */
+#[LegacyHook]
+function bhcc_localgov_directories_views_data_alter(array &$data) {
+  \Drupal::service(BhccLocalgovDirectoriesHooks::class)->viewsDataAlter($data);
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+function bhcc_localgov_directories_preprocess_form_element(array &$variables) {
+  \Drupal::service(ThemeHooks::class)->preprocessFormElement($variables);
+}
+
+/**
+ * Implements hook_preprocess_HOOK().
+ */
+#[LegacyHook]
+function bhcc_localgov_directories_preprocess_views_view(&$variables) {
+  \Drupal::service(ThemeHooks::class)->preprocessViewsView($variables);
+}
+
+/**
+ * Implements hook_facets_search_api_query_type_mapping_alter().
+ */
+#[LegacyHook]
+function bhcc_localgov_directories_facets_search_api_query_type_mapping_alter($backend_plugin_id, array &$query_types) {
+  \Drupal::service(BhccLocalgovDirectoriesHooks::class)->facetsSearchApiQueryTypeMappingAlter($backend_plugin_id, $query_types);
+}
+
+/**
+ * Implements hook_node_presave().
+ */
+#[LegacyHook]
+function bhcc_localgov_directories_node_presave(NodeInterface $node) {
+  \Drupal::service(BhccLocalgovDirectoriesHooks::class)->nodePresave($node);
+}
+
+/**
+ * Implements hook_node_insert().
+ */
+#[LegacyHook]
+function bhcc_localgov_directories_node_insert(NodeInterface $node) {
+  \Drupal::service(BhccLocalgovDirectoriesHooks::class)->nodeInsert($node);
+}
+
+/**
+ * Implements hook_node_update().
+ */
+#[LegacyHook]
+function bhcc_localgov_directories_node_update(NodeInterface $node) {
+  \Drupal::service(BhccLocalgovDirectoriesHooks::class)->nodeUpdate($node);
+}
+
+/**
+ * Implements hook_node_prepare_form().
+ *
+ * Check back-reference fields before editing overview.
+ */
+#[LegacyHook]
+function bhcc_localgov_directories_node_prepare_form(NodeInterface $node, $operation, FormStateInterface $form) {
+  return \Drupal::service(BhccLocalgovDirectoriesHooks::class)->nodePrepareForm($node, $operation, $form);
+}
+
+/**
+ * Implements hook_FORM_ID_form_alter().
+ */
+#[LegacyHook]
+function bhcc_localgov_directories_form_views_exposed_form_alter(&$form, FormStateInterface $form_state): void {
+  \Drupal::service('bhcc_localgov_directories.form_hooks')->viewsExposedFormAlter($form, $form_state);
+}
+
+/**
+ * Implements theme preprocess_facets_item_list().
+ *
+ * This hook needs to be run after facets_preprocess_facets_item_list()
+ * and hook_module_implements_alter does not work with theme hooks, so this
+ * function needs to be called from the theme.
+ *
+ * @see facets_preprocess_facets_item_list()
+ * @see bhcc_base_preprocess_facets_item_list()
+ * @todo Check to see if this can be converted to OOP hook.
+ */
+function _bhcc_localgov_directories_preprocess_facets_item_list(array &$variables) {
+  if (!empty($variables['facet']) && $variables['facet']->id() === 'bhcc_directories_facets_map') {
+    \Drupal::service('class_resolver')
+      ->getInstanceFromDefinition(DirectoryExtraFieldDisplay::class)
+      ->preprocessFacetList($variables);
+  }
+}

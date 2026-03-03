@@ -1,0 +1,15 @@
+<?php
+
+/**
+ * @file
+ * Contains bhcc_localgov_directories update hooks.
+ */
+
+/**
+ * Implements hook_update_last_removed().
+ */
+function hook_update_last_removed() {
+
+  // Inform drupal that last update removed was 8001.
+  return 8002;
+}

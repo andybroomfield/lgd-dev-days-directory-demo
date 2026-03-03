@@ -1,0 +1,9 @@
+uuid: 31e74d83-bb97-42a6-ace1-4dffe2e5d0ea
+langcode: en
+status: true
+dependencies: {  }
+id: localgov_admin
+label: 'LocalGov Admin'
+weight: 6
+is_admin: true
+permissions: {  }

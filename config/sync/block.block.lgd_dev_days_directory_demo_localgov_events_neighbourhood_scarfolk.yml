@@ -1,0 +1,25 @@
+uuid: dede4236-c858-43d4-96c1-c2945402753e
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.localgov_events_locality
+  module:
+    - facets
+  theme:
+    - lgd_dev_days_directory_demo
+_core:
+  default_config_hash: iatla0CCdT9j-CTVRAfeEKXwohMHry-x4-azc0iesyQ
+id: lgd_dev_days_directory_demo_localgov_events_neighbourhood_scarfolk
+theme: lgd_dev_days_directory_demo
+region: sidebar_first
+weight: -6
+provider: null
+plugin: 'facet_block:localgov_events_locality'
+settings:
+  id: 'facet_block:localgov_events_locality'
+  label: 'Events neighbourhood'
+  label_display: '0'
+  provider: facets
+  block_id: localgov_events_neighbourhood
+visibility: {  }

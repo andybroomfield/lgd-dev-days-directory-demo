@@ -1,0 +1,25 @@
+uuid: eaf9dd96-d6ed-484b-b9dd-118769100a75
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - lgd_dev_days_directory_demo
+_core:
+  default_config_hash: WOE_zR7p0ezLQ1hycQH7E2EYgfUDEQuzmCF9fxR6-ZI
+id: lgd_dev_days_directory_demo_localgov_sitebranding_scarfolk
+theme: lgd_dev_days_directory_demo
+region: header
+weight: 0
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: true
+  use_site_slogan: false
+visibility: {  }

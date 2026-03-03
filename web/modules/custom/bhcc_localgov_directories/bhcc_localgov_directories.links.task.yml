@@ -1,0 +1,5 @@
+bhcc_localgov_directories.admin_directories:
+  title: 'Directories'
+  route_name: view.bhcc_admin_directories.directories_view
+  parent_id: system.admin_content
+  weight: 1

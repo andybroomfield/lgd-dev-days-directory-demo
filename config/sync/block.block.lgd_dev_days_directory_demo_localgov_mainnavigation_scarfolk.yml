@@ -1,0 +1,27 @@
+uuid: 73766696-ec05-4671-853c-74d0f08f715e
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - system
+  theme:
+    - lgd_dev_days_directory_demo
+_core:
+  default_config_hash: wTuUnaKnGKQiwFQ9bz_B1kDs3FfXc_ujSdtvk4tF88g
+id: lgd_dev_days_directory_demo_localgov_mainnavigation_scarfolk
+theme: lgd_dev_days_directory_demo
+region: primary_menu
+weight: -1
+provider: null
+plugin: 'system_menu_block:main'
+settings:
+  id: 'system_menu_block:main'
+  label: 'Main navigation'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }

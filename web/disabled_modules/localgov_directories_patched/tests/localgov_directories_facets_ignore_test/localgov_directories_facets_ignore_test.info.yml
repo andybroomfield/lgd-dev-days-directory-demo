@@ -1,0 +1,9 @@
+name: 'Directories Facet Type config ignore test'
+type: module
+package: Testing
+description: Testing module to check directory facets config is not exported.
+
+# Information added by Drupal.org packaging script on 2026-02-05
+version: '3.4.2'
+project: 'localgov_directories'
+datestamp: 1770301362

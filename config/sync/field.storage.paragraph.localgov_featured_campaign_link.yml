@@ -1,0 +1,21 @@
+uuid: 5d4d33e3-7d28-4e5e-8bea-436ec3af890f
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - paragraphs
+_core:
+  default_config_hash: MwNxMeN93SP4yqdSVaM3tc4OxmHRrI3X1l1mkBrXMZE
+id: paragraph.localgov_featured_campaign_link
+field_name: localgov_featured_campaign_link
+entity_type: paragraph
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

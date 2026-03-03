@@ -1,0 +1,66 @@
+uuid: f2e3236f-fb6b-4187-83bd-c42cd94a64d6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.localgov_banner_primary.localgov_image
+    - field.field.paragraph.localgov_banner_primary.localgov_subsites_banner_logo
+    - field.field.paragraph.localgov_banner_primary.localgov_subsites_banner_text
+    - field.field.paragraph.localgov_banner_primary.localgov_title
+    - field.field.paragraph.localgov_banner_primary.localgov_url
+    - paragraphs.paragraphs_type.localgov_banner_primary
+  module:
+    - media_library
+    - media_library_edit
+_core:
+  default_config_hash: lkbZ5cHil5KqtWzaUuJA9zvrhpTobR8hrR2x4TnZSY0
+id: paragraph.localgov_banner_primary.default
+targetEntityType: paragraph
+bundle: localgov_banner_primary
+mode: default
+content:
+  localgov_image:
+    weight: 0
+    settings:
+      media_types: {  }
+    third_party_settings:
+      media_library_edit:
+        show_edit: true
+    type: media_library_widget
+    region: content
+  localgov_subsites_banner_logo:
+    type: media_library_widget
+    weight: 3
+    settings:
+      media_types: {  }
+    third_party_settings:
+      media_library_edit:
+        show_edit: true
+    region: content
+  localgov_subsites_banner_text:
+    weight: 2
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+    type: string_textarea
+    region: content
+  localgov_title:
+    weight: 1
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+    type: string_textfield
+    region: content
+  localgov_url:
+    weight: 4
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+    type: string_textfield
+    region: content
+hidden:
+  created: true
+  status: true

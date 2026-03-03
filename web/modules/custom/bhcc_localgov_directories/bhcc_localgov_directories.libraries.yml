@@ -1,0 +1,6 @@
+fix_views_ajax_url:
+  js:
+    js/fix_views_ajax_url.js: {}
+  dependencies:
+    - core/drupal
+    - core/views.ajax

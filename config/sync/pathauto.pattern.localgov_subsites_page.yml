@@ -1,0 +1,24 @@
+uuid: dcfedb8c-3555-4309-a92d-3a5eed031582
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: Ynr6fsNe0fybQFsbFbN63kmzdaAu9yW5VtaJd_XKVqE
+id: localgov_subsites_page
+label: 'Subsite page'
+type: 'canonical_entities:node'
+pattern: '[node:localgov_subsites_parent:entity:url:path]/[node:title]'
+selection_criteria:
+  a17ad9f1-47e0-407c-9351-970cb7dc958c:
+    id: 'entity_bundle:node'
+    bundles:
+      localgov_subsites_page: localgov_subsites_page
+    negate: false
+    context_mapping:
+      node: node
+    uuid: a17ad9f1-47e0-407c-9351-970cb7dc958c
+selection_logic: and
+weight: -5
+relationships: {  }

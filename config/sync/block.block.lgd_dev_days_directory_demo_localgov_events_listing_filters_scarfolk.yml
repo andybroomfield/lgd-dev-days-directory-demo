@@ -1,0 +1,31 @@
+uuid: 70187cce-add8-43eb-ac7b-6b1598a22cee
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.localgov_events_listing
+  module:
+    - system
+    - views
+  theme:
+    - lgd_dev_days_directory_demo
+_core:
+  default_config_hash: sJ8NHY7pEfaGAmIysw708Hp-xiWV2QmuY7F1FGoSxmc
+id: lgd_dev_days_directory_demo_localgov_events_listing_filters_scarfolk
+theme: lgd_dev_days_directory_demo
+region: sidebar_first
+weight: -9
+provider: null
+plugin: 'views_exposed_filter_block:localgov_events_listing-page_all_events'
+settings:
+  id: 'views_exposed_filter_block:localgov_events_listing-page_all_events'
+  label: ''
+  label_display: '0'
+  provider: views
+  views_label: ''
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    context_mapping: {  }
+    pages: /events

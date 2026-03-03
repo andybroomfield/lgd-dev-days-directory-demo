@@ -1,0 +1,13 @@
+uuid: 32682949-d55c-489c-8962-2dcc145598da
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: aFAyHHV687JGOdcsXqeVUREICSxQ2Uk5GZ_EfONa0xY
+name: 'Directory venue'
+type: localgov_directories_venue
+description: 'A venue entry with location.'
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

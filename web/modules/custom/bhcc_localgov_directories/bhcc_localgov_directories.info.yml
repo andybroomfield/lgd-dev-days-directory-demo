@@ -1,0 +1,10 @@
+name: BHCC Localgov Directories
+description: Brighton and Hove City Council directories extensions.
+core_version_requirement: ^10 || ^11
+type: module
+package: 'BHCC'
+dependencies:
+  - localgov_directories:localgov_directories
+  - drupal:views
+  - drupal:node
+  - drupal:content_moderation

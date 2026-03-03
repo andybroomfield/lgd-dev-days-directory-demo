@@ -1,0 +1,20 @@
+uuid: 0d2b75b9-707d-4ca2-a015-756749a141d3
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 2Kk4rNgPjZAetK-o9mtCzyv7165JmHpMqfFFVM7F52c
+id: lando
+label: Lando
+plugin: smtp
+configuration:
+  user: ''
+  pass: ''
+  host: mailhog
+  port: 1025
+  query:
+    verify_peer: false
+    local_domain: ''
+    restart_threshold: null
+    restart_threshold_sleep: null
+    ping_threshold: null

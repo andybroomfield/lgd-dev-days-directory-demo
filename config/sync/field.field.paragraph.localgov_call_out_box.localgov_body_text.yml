@@ -1,0 +1,24 @@
+uuid: b9cff89a-1539-4afb-9371-26239b45a96d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.localgov_body_text
+    - paragraphs.paragraphs_type.localgov_call_out_box
+  module:
+    - text
+_core:
+  default_config_hash: HwZMtIoKne-rUz_gMfMFUem5YB8BhTErOWdzEA-4Ejc
+id: paragraph.localgov_call_out_box.localgov_body_text
+field_name: localgov_body_text
+entity_type: paragraph
+bundle: localgov_call_out_box
+label: 'Body text'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

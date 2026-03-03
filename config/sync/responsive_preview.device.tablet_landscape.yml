@@ -1,0 +1,14 @@
+uuid: 39d507b0-8192-4f0e-8332-c5331d4dd27c
+langcode: en
+status: 1
+dependencies: {  }
+_core:
+  default_config_hash: J_OBt6pX8iOjlqha_-3X3yuF7N1c1m8iHWcIUucjsss
+id: tablet_landscape
+label: 'Tablet Landscape'
+weight: 2
+orientation: landscape
+dimensions:
+  width: 2360
+  height: 1640
+  dppx: 2.0

@@ -1,0 +1,10 @@
+uuid: f03f1ea9-759a-48e3-bbf7-0734a9267438
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: UFvDTaBm8KIXaWg0gE35WVmYSSelr9E4zDNnIwDP6KE
+id: localgov_event_date_full
+label: 'Event date full'
+locked: false
+pattern: 'l j F Y, g.ia'

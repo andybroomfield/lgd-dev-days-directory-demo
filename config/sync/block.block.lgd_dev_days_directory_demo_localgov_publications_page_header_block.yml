@@ -1,0 +1,31 @@
+uuid: a417ff65-e09d-4569-a67c-543428ae3ac3
+langcode: en
+status: true
+dependencies:
+  module:
+    - localgov_publications
+    - node
+  theme:
+    - lgd_dev_days_directory_demo
+id: lgd_dev_days_directory_demo_localgov_publications_page_header_block
+theme: lgd_dev_days_directory_demo
+region: content_top
+weight: -6
+provider: null
+plugin: localgov_publications_page_header_block
+settings:
+  id: localgov_publications_page_header_block
+  label: 'Publications page header block.'
+  label_display: '0'
+  provider: localgov_publications
+  context_mapping:
+    node: '@node.node_route_context:node'
+visibility:
+  'entity_bundle:node':
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'
+    bundles:
+      localgov_publication_cover_page: localgov_publication_cover_page
+      localgov_publication_page: localgov_publication_page

@@ -1,0 +1,22 @@
+services:
+  bhcc_localgov_directories.form_hooks:
+    class: Drupal\bhcc_localgov_directories\Hook\FormHooks
+    autowire: true
+    tags:
+      - { name: hook }
+
+  bhcc_localgov_directories.directories_helper:
+    class: Drupal\bhcc_localgov_directories\DirectoriesHelper
+    arguments: ['@current_route_match', '@request_stack', '@entity_type.manager']
+
+  Drupal\bhcc_localgov_directories\Hook\BhccLocalgovDirectoriesHooks:
+    class: Drupal\bhcc_localgov_directories\Hook\BhccLocalgovDirectoriesHooks
+    autowire: true
+  Drupal\bhcc_localgov_directories\Hook\ThemeHooks:
+    class: Drupal\bhcc_localgov_directories\Hook\ThemeHooks
+    autowire: true
+
+  # The `bhcc_localgov_directories.directories_helper` service will be injected
+  # when a `Drupal\bhcc_localgov_directories\DirectoriesHelper` type-hint
+  # is detected.
+  Drupal\bhcc_localgov_directories\DirectoriesHelper: '@bhcc_localgov_directories.directories_helper'

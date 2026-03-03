@@ -1,0 +1,22 @@
+uuid: 7d29b413-96f0-44c2-809e-a6293d0435c5
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+    - paragraphs
+_core:
+  default_config_hash: C4WjatFIy0H2qzgFam7-71h7ECGAMbDlMrTeFzcmvxc
+id: paragraph.localgov_featured_subsite_image
+field_name: localgov_featured_subsite_image
+entity_type: paragraph
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,12 @@
+uuid: 9cb569d9-3f65-4792-8777-5360e780d070
+langcode: en
+status: true
+dependencies:
+  module:
+    - geocoder_field
+_core:
+  default_config_hash: VWIMgsYPqwO5KxMh1FAGdjk-723plvq8YONcX0RONos
+id: file
+label: File
+plugin: file
+configuration: {  }

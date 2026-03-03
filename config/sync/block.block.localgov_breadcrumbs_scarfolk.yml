@@ -1,0 +1,22 @@
+uuid: 09482d1c-b049-4281-b531-1a1fda94ae98
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - localgov_scarfolk
+_core:
+  default_config_hash: HMT0p1pe6D6hsYTqyWbzK2nquVWT6anaDXoNu7WYvPI
+id: localgov_breadcrumbs_scarfolk
+theme: localgov_scarfolk
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

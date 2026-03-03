@@ -1,0 +1,14 @@
+--- tests/src/Unit/FacetPreprocessTest.php
++++ tests/src/Unit/FacetPreprocessTest.php
+@@ -185,4 +187,11 @@ public function setUp(): void {
+    */
+   protected $mockRouteMatch;
+ 
++  /**
++   * Mock Request stack.
++   *
++   * @var \Symfony\Component\HttpFoundation\RequestStack
++   */
++  protected $mockRequestStack;
++
+ 

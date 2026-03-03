@@ -1,0 +1,24 @@
+uuid: 62c93bf2-bba7-4685-9582-b37d55a4fc03
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.localgov_text.localgov_text
+    - paragraphs.paragraphs_type.localgov_text
+  module:
+    - text
+_core:
+  default_config_hash: UwtP5VEqCYB-yYzFs_qHOvvWBAs-3uh6UjeACXv2F6E
+id: paragraph.localgov_text.default
+targetEntityType: paragraph
+bundle: localgov_text
+mode: default
+content:
+  localgov_text:
+    weight: 0
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    type: text_default
+    region: content
+hidden: {  }

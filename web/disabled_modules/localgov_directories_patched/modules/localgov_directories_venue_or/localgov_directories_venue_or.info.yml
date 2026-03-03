@@ -1,0 +1,16 @@
+name: 'LocalGov Directories: Venue - Open Referral'
+type: module
+description: 'EXPERIMENTAL - Make venue directory entries Open Referral services, give existing Venues an Organization.'
+package: LocalGov Drupal (Experimental)
+core_version_requirement: ^10 || ^11
+experimental: true
+dependencies:
+  - localgov_directories:localgov_directories_venue
+  - localgov_directories:localgov_directories_org
+  - localgov_directories:localgov_directories_or
+  - localgov_openreferral:localgov_openreferral
+
+# Information added by Drupal.org packaging script on 2026-02-05
+version: '3.4.2'
+project: 'localgov_directories'
+datestamp: 1770301362

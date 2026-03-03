@@ -1,0 +1,26 @@
+uuid: 6350aba5-20d8-4ec6-a51a-1ebc529d0c89
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.body
+    - node.type.localgov_step_by_step_overview
+  module:
+    - text
+_core:
+  default_config_hash: Kf8hUcoIJDfocXIMSVZj6TV37hkex1t789Uioy5fvrw
+id: node.localgov_step_by_step_overview.body
+field_name: body
+entity_type: node
+bundle: localgov_step_by_step_overview
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: true
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

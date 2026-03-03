@@ -1,0 +1,22 @@
+uuid: 9158a8a0-e465-4a23-8d6d-50d0e7833901
+langcode: en
+status: true
+dependencies:
+  module:
+    - localgov_core
+  theme:
+    - lgd_dev_days_directory_demo
+_core:
+  default_config_hash: _rLbHDXkhDWmFVzav5liiDU56NLoRKtMPaN4iMX-p-M
+id: lgd_dev_days_directory_demo_localgov_poweredbylocalgovdrupal_scarfolk
+theme: lgd_dev_days_directory_demo
+region: footer_second
+weight: 0
+provider: null
+plugin: localgov_powered_by_block
+settings:
+  id: localgov_powered_by_block
+  label: 'Powered by LocalGovDrupal'
+  label_display: '0'
+  provider: localgov_core
+visibility: {  }

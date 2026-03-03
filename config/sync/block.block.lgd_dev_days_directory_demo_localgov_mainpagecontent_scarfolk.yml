@@ -1,0 +1,22 @@
+uuid: bc4da06e-2a9f-492c-8653-a95a5377fc46
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - lgd_dev_days_directory_demo
+_core:
+  default_config_hash: xjT-PMJ_X0d1hz-hW2RTS2HI58Nv1lAvwxx7MPSs9-4
+id: lgd_dev_days_directory_demo_localgov_mainpagecontent_scarfolk
+theme: lgd_dev_days_directory_demo
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

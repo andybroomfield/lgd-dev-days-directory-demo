@@ -1,0 +1,23 @@
+uuid: b1bdbdd5-77d7-4cd1-a3b7-ac2def783c19
+langcode: en
+status: true
+dependencies:
+  module:
+    - localgov_alert_banner
+  theme:
+    - lgd_dev_days_directory_demo
+_core:
+  default_config_hash: 4yunDTSAVrhKT9QpLfEJQhkTmQ-E7uPYESr91mtxREE
+id: lgd_dev_days_directory_demo_localgov_alert_banner_scarfolk
+theme: lgd_dev_days_directory_demo
+region: banner
+weight: -100
+provider: null
+plugin: localgov_alert_banner_block
+settings:
+  id: localgov_alert_banner
+  label: 'Alert banner'
+  label_display: '0'
+  provider: localgov_alert_banner
+  include_types: {  }
+visibility: {  }

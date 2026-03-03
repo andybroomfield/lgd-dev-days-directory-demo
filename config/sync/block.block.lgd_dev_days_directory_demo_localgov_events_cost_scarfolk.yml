@@ -1,0 +1,31 @@
+uuid: 67137111-d206-4982-beb5-88f0572be060
+langcode: en
+status: true
+dependencies:
+  config:
+    - facets.facet.localgov_events_price
+  module:
+    - facets
+    - system
+  theme:
+    - lgd_dev_days_directory_demo
+_core:
+  default_config_hash: tQqmI8ylHn0eg5lwG1C7chlSHGmWI0715tDTuHxG92Q
+id: lgd_dev_days_directory_demo_localgov_events_cost_scarfolk
+theme: lgd_dev_days_directory_demo
+region: sidebar_first
+weight: -6
+provider: null
+plugin: 'facet_block:localgov_events_price'
+settings:
+  id: 'facet_block:localgov_events_price'
+  label: 'Events cost'
+  label_display: '0'
+  provider: facets
+  block_id: localgov_events_cost
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    context_mapping: {  }
+    pages: /events/search

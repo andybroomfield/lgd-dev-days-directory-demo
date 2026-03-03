@@ -1,0 +1,24 @@
+uuid: c672ffe0-c8a1-4b9e-97c0-8910c7b88aa2
+langcode: en
+status: true
+dependencies:
+  module:
+    - localgov_subsites
+  theme:
+    - localgov_base
+_core:
+  default_config_hash: jFrZ3wcTTSfYjKPlWkupxvVUNK88MBIVzBb8N8B0wU4
+id: localgov_subsite_navigation_base
+theme: localgov_base
+region: sidebar_second
+weight: -4
+provider: null
+plugin: localgov_subsite_navigation
+settings:
+  id: localgov_subsite_navigation
+  label: 'Subsite navigation'
+  label_display: '0'
+  provider: localgov_subsites
+  context_mapping:
+    node: '@node.node_route_context:node'
+visibility: {  }

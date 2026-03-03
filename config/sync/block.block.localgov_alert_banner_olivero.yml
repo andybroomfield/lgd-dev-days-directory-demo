@@ -1,0 +1,23 @@
+uuid: b5d13fa3-5046-4c64-9e7a-4309eab50497
+langcode: en
+status: true
+dependencies:
+  module:
+    - localgov_alert_banner
+  theme:
+    - olivero
+_core:
+  default_config_hash: XCVknZRvl31HoEJrqOE2kEoaodB8fFDdghkFcsGx5uM
+id: localgov_alert_banner_olivero
+theme: olivero
+region: hero
+weight: -100
+provider: null
+plugin: localgov_alert_banner_block
+settings:
+  id: localgov_alert_banner
+  label: 'Alert banner'
+  label_display: '0'
+  provider: localgov_alert_banner
+  include_types: {  }
+visibility: {  }

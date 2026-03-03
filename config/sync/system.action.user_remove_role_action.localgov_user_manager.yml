@@ -1,0 +1,14 @@
+uuid: 6e59dc3d-a947-4a1d-8390-0a7d12b6125b
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.localgov_user_manager
+  module:
+    - user
+id: user_remove_role_action.localgov_user_manager
+label: 'Remove the User manager role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: localgov_user_manager

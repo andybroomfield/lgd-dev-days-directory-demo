@@ -1,0 +1,9 @@
+uuid: 6a796557-8bbc-4750-8dbe-e87184ee0436
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: hYAcr_yyMKVjFFfNe1_apipHcGCapPPjkiETd45dT0o
+id: address
+label: Address
+label_token: '[geo_entity:postal_address]'

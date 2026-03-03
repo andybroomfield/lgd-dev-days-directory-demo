@@ -1,0 +1,14 @@
+uuid: 48ce46ad-e9f3-48e5-aef3-0478f4e65fa1
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.localgov_admin
+  module:
+    - user
+id: user_remove_role_action.localgov_admin
+label: 'Remove the LocalGov Admin role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: localgov_admin

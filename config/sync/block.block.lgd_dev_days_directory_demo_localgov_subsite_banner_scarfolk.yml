@@ -1,0 +1,24 @@
+uuid: b925ed94-f708-4666-bb09-0de97236eee4
+langcode: en
+status: true
+dependencies:
+  module:
+    - localgov_subsites
+  theme:
+    - lgd_dev_days_directory_demo
+_core:
+  default_config_hash: Jr3czF44B5B-KsLZ4z7mqCtfroGwlbRRLZglQV6Xd0c
+id: lgd_dev_days_directory_demo_localgov_subsite_banner_scarfolk
+theme: lgd_dev_days_directory_demo
+region: banner
+weight: 0
+provider: null
+plugin: localgov_subsite_banner
+settings:
+  id: localgov_subsite_banner
+  label: 'Subsite banner'
+  label_display: '0'
+  provider: localgov_subsites
+  context_mapping:
+    node: '@node.node_route_context:node'
+visibility: {  }

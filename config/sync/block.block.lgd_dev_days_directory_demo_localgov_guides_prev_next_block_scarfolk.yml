@@ -1,0 +1,23 @@
+uuid: 24619511-94bb-43f5-8788-223ac1e88ec0
+langcode: en
+status: true
+dependencies:
+  module:
+    - localgov_guides
+  theme:
+    - lgd_dev_days_directory_demo
+_core:
+  default_config_hash: ZD_xDoG_G8z8mKXXpdWdnLh-z_jd_961NtJ0-fXs_c0
+id: lgd_dev_days_directory_demo_localgov_guides_prev_next_block_scarfolk
+theme: lgd_dev_days_directory_demo
+region: content_bottom
+weight: -6
+provider: null
+plugin: localgov_guides_prev_next_block
+settings:
+  id: localgov_guides_prev_next_block
+  label: 'Guides prev next block'
+  label_display: '0'
+  provider: localgov_guides
+  show_title: true
+visibility: {  }
